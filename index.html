@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MotoElétrica Nova Iguaçu | Scooters e motos elétricas com 1 ano de garantia</title>
+<meta name="description" content="Pare de gastar caro pra rodar na cidade. Scooters e motos elétricas em Nova Iguaçu e Engenheiro Pedreira - RJ: 1 ano de garantia, livre de habilitação, oficina própria, pagamento facilitado e entrega em todo o RJ.">
+<meta name="theme-color" content="#0A0B0D">
+<meta property="og:title" content="MotoElétrica - Pare de gastar caro pra rodar na cidade">
+<meta property="og:description" content="Scooters e motos elétricas com 1 ano de garantia, oficina própria e entrega em todo o RJ.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/pauloddev/motoeletrica/main/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://raw.githubusercontent.com/pauloddev/motoeletrica/main/assets/img/og.jpg">
+<link rel="icon" type="image/png" href="assets/img/logo.png">
+<link rel="preload" href="assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"Store","name":"MotoElétrica Nova Iguaçu","telephone":"+55 21 97255-0666","image":"assets/img/fachada.jpg","address":{"@type":"PostalAddress","streetAddress":"R. Ministro Lafaiete de Andrade, 1225","addressLocality":"Nova Iguaçu","addressRegion":"RJ","postalCode":"26261-220","addressCountry":"BR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"19:00"}],"sameAs":["https://www.instagram.com/motoeletrica.novaiguacu"]},{"@type":"Store","name":"MotoElétrica Engenheiro Pedreira","telephone":"+55 21 99001-8526","image":"assets/img/fachada-2.jpg","address":{"@type":"PostalAddress","streetAddress":"Rua Francisco Antônio Russo, 36","addressLocality":"Engenheiro Pedreira","addressRegion":"RJ","addressCountry":"BR"},"sameAs":["https://www.instagram.com/motoeletrica.engpedreira/"]}]}
+</script>
+<style>
+@font-face{font-family:"Outfit";font-weight:600;font-display:swap;src:url(assets/fonts/outfit-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Outfit";font-weight:800;font-display:swap;src:url(assets/fonts/outfit-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(assets/fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:600;font-display:swap;src:url(assets/fonts/manrope-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Manrope";font-weight:800;font-display:swap;src:url(assets/fonts/manrope-latin-800-normal.woff2) format("woff2")}
+
+:root{
+  --asfalto:#0A0B0D; --grafite:#14161A; --grafite-2:#1D2026; --linha:#2A2E36;
+  --amarelo:#FFC400; --amarelo-2:#FFD84D; --ciano:#38E8FF; --osso:#F4F2EA; --mudo:#A3A9B4;
+  --display:"Outfit","Arial Black",system-ui,sans-serif;
+  --texto:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --raio:24px; --max:1180px; --hud:60px; --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hud) + 12px);-webkit-text-size-adjust:100%}
+body{background:var(--asfalto);color:var(--osso);font-family:var(--texto);font-size:1.0625rem;line-height:1.6;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body.lock{overflow:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ciano);outline-offset:3px;border-radius:6px}
+.wrap{width:min(100% - 3.25rem,var(--max));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* movimento de entrada: lados espelhados */
+.js .rv{opacity:0;transform:translate3d(var(--x,0),var(--y,34px),0);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* tipografia */
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:.8rem;font-weight:800;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ciano)}
+.eyebrow::before,.eyebrow::after{content:"";width:34px;height:2px;background:currentColor;opacity:.8}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.04;letter-spacing:-.025em}
+h2{font-size:clamp(2rem,6.2vw,3.6rem);margin:.9rem auto 1rem;text-align:center;text-wrap:balance;max-width:20ch}
+h3{font-size:1.35rem;line-height:1.15;letter-spacing:-.01em}
+.lead{color:var(--mudo);max-width:58ch;margin-inline:auto;text-align:center}
+mark{background:none;color:var(--amarelo)}
+.center{text-align:center;margin-top:2.4rem}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:54px;padding:.9rem 1.7rem;border-radius:999px;font-weight:800;text-decoration:none;font-size:1rem;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s;text-align:center}
+.btn-zap{background:var(--amarelo);color:#111;box-shadow:0 10px 30px -10px rgba(255,196,0,.55)}
+.btn-zap:hover{transform:translateY(-2px);background:var(--amarelo-2);box-shadow:0 0 0 6px rgba(255,196,0,.16),0 14px 34px -10px rgba(255,196,0,.7)}
+.btn-line{border:2px solid var(--linha);color:var(--osso)}
+.btn-line:hover{border-color:var(--ciano);color:var(--ciano)}
+.btn-dark{background:#0A0B0D;color:var(--amarelo)}
+.btn-dark:hover{transform:translateY(-2px);background:#000}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:hidden}
+#intro .half{position:absolute;top:0;bottom:0;width:50.2%;background:var(--asfalto);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+#intro .half.l{left:0;background:linear-gradient(90deg,var(--asfalto),#0e1014)}
+#intro .half.r{right:0;background:linear-gradient(270deg,var(--asfalto),#0e1014)}
+#intro.go .half.l{transform:translateX(-101%)}
+#intro.go .half.r{transform:translateX(101%)}
+#intro .glow{position:absolute;inset:0;background:radial-gradient(520px 320px at 50% 46%,rgba(255,196,0,.18),transparent 70%),radial-gradient(700px 400px at 50% 60%,rgba(56,232,255,.08),transparent 70%)}
+#intro .core{position:relative;z-index:2;display:grid;justify-items:center;gap:1.4rem;width:min(86vw,420px);transition:opacity .45s,transform .7s var(--ease)}
+#intro.go .core{opacity:0;transform:scale(1.18)}
+#intro .core img{width:min(78vw,340px);height:auto;opacity:0;transform:scale(.7) translateY(18px);animation:logoin 1s var(--ease) .25s forwards;filter:drop-shadow(0 0 40px rgba(255,196,0,.3))}
+@keyframes logoin{to{opacity:1;transform:none}}
+#intro .streaks{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#intro .streaks i{position:absolute;left:-40%;height:2px;width:40%;background:linear-gradient(90deg,transparent,var(--amarelo));opacity:0;animation:streak 1.3s cubic-bezier(.3,.7,.2,1) forwards}
+#intro .streaks i:nth-child(even){left:auto;right:-40%;background:linear-gradient(270deg,transparent,var(--ciano));animation-name:streakr}
+@keyframes streak{0%{transform:translateX(0);opacity:0}25%{opacity:.9}100%{transform:translateX(330%);opacity:0}}
+@keyframes streakr{0%{transform:translateX(0);opacity:0}25%{opacity:.9}100%{transform:translateX(-330%);opacity:0}}
+#intro .ibar{display:grid;gap:.6rem;width:100%;opacity:0;animation:logoin .6s ease .9s forwards}
+#intro .ibar .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mudo)}
+#intro .ibar .lbl b{color:var(--ciano);font-variant-numeric:tabular-nums}
+#intro .ibar .t{height:8px;border-radius:8px;background:var(--grafite-2);overflow:hidden}
+#intro .ibar .f{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--ciano),var(--amarelo));box-shadow:0 0 16px rgba(56,232,255,.7)}
+#intro .ride{position:absolute;left:0;right:0;bottom:12vh;height:80px;z-index:3;color:var(--amarelo);pointer-events:none}
+#intro .ride svg{position:absolute;bottom:0;left:0;width:110px;height:64px;will-change:transform}
+#intro .ride::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:repeating-linear-gradient(90deg,var(--linha) 0 36px,transparent 36px 72px)}
+#intro .skip{position:absolute;z-index:4;bottom:max(1.4rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mudo);padding:.7rem 1.2rem;border-radius:999px;border:1px solid var(--linha)}
+#intro .skip:hover{color:var(--amarelo);border-color:var(--amarelo)}
+#intro.go .skip,#intro.go .ride{opacity:0;transition:opacity .3s}
+
+/* HUD */
+.hud{position:fixed;inset:0 0 auto 0;height:var(--hud);z-index:50;display:flex;align-items:center;background:rgba(10,11,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.hud .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
+.hud-logo img{height:34px;width:auto}
+.hud .btn{justify-self:end}
+.bat{display:flex;align-items:center;gap:.7rem;font-weight:800;font-size:.72rem;letter-spacing:.12em;color:var(--mudo);text-transform:uppercase}
+.bat-cells{display:flex;gap:3px;padding:3px;border:2px solid var(--linha);border-radius:6px;position:relative}
+.bat-cells::after{content:"";position:absolute;right:-6px;top:50%;width:3px;height:8px;margin-top:-4px;background:var(--linha);border-radius:0 2px 2px 0}
+.bat-cells i{width:7px;height:12px;border-radius:1.5px;background:var(--grafite-2);transition:background .25s,box-shadow .25s}
+.bat-cells i.on{background:var(--ciano);box-shadow:0 0 8px rgba(56,232,255,.7)}
+.bat-pct{color:var(--ciano);min-width:3.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.hud .btn{min-height:42px;padding:.5rem 1.1rem;font-size:.9rem}
+.hud-cta-txt{display:none}
+@media(min-width:720px){.hud-cta-txt{display:inline}.bat-cells i{width:12px}.bat{font-size:.78rem}}
+@media(max-width:380px){.bat-lbl{display:none}}
+
+/* HERO simétrico */
+.hero{position:relative;padding:calc(var(--hud) + 2.4rem) 0 5rem;overflow:hidden;isolation:isolate;text-align:center;
+  background:radial-gradient(900px 520px at 50% 0%,rgba(56,232,255,.14),transparent 62%),radial-gradient(700px 420px at 50% 100%,rgba(255,196,0,.12),transparent 65%),var(--asfalto)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;
+  mask-image:radial-gradient(ellipse at 50% 35%,#000 10%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000 10%,transparent 70%)}
+.status{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .95rem;border-radius:999px;background:var(--grafite);border:1px solid var(--linha);font-weight:700;font-size:.85rem;margin-bottom:1.4rem}
+.status i{width:9px;height:9px;border-radius:50%;background:#7a7f89}
+.status.open i{background:#34f58b;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(52,245,139,.6)}70%,100%{box-shadow:0 0 0 9px rgba(52,245,139,0)}}
+.hero h1{font-size:clamp(2.5rem,10.5vw,5.6rem);max-width:14ch;margin-inline:auto;text-wrap:balance}
+.hero h1 .strike{color:var(--amarelo)}
+.hero p.lead{font-size:1.12rem;margin-top:1.4rem;color:#C9CED7}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem;margin:2rem 0 3rem}
+.trio{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:stretch;max-width:1060px;margin-inline:auto}
+.trio .stage{grid-column:1/-1;order:-1}
+.side{display:grid;gap:1rem;grid-template-rows:1fr 1fr}
+.sc{display:grid;place-content:center;gap:.3rem;padding:1.2rem .8rem;border-radius:var(--raio);background:linear-gradient(180deg,var(--grafite-2),var(--grafite));border:1px solid var(--linha);min-height:120px}
+.sc b{font-family:var(--display);font-weight:800;font-size:clamp(1.9rem,7vw,2.8rem);color:var(--amarelo);line-height:1}
+.sc span{font-size:.84rem;line-height:1.3;color:var(--mudo);font-weight:600}
+.stage{position:relative;width:min(100%,400px);margin-inline:auto}
+.stage::before{content:"";position:absolute;inset:-10px;border-radius:38px;background:conic-gradient(from 180deg,var(--amarelo),var(--ciano),var(--amarelo));filter:blur(.2px);opacity:.9;z-index:-1}
+.vid{position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;background:var(--grafite);border:4px solid var(--asfalto)}
+.vid video{width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(10,11,13,.72);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);z-index:3}
+.snd:hover{background:var(--amarelo);color:#111}
+.ready{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:3;font-weight:800;font-size:.72rem;letter-spacing:.24em;padding:.35rem .8rem;border-radius:8px;background:rgba(10,11,13,.75);color:var(--ciano);border:1px solid rgba(56,232,255,.45);text-shadow:0 0 10px rgba(56,232,255,.9)}
+.ready::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ciano);margin-right:.5rem;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.gauge{position:absolute;left:50%;bottom:-30px;width:150px;margin-left:-75px;z-index:4;background:rgba(10,11,13,.94);border:1px solid var(--linha);border-radius:22px;padding:.6rem .6rem .5rem;box-shadow:0 18px 40px -12px #000}
+.gauge svg{width:100%;height:auto;display:block}
+.needle{transform-origin:80px 80px;transform:rotate(-90deg);animation:rev 3.6s cubic-bezier(.3,.9,.3,1) .8s infinite alternate}
+@keyframes rev{0%{transform:rotate(-90deg)}45%,100%{transform:rotate(48deg)}}
+.gauge small{display:block;text-align:center;font-weight:800;font-size:.62rem;letter-spacing:.14em;color:var(--mudo);margin-top:-.2rem;text-transform:uppercase}
+.trio{padding-bottom:2.4rem}
+@media(min-width:900px){
+  .trio{grid-template-columns:1fr minmax(0,400px) 1fr;gap:1.6rem}
+  .trio .stage{grid-column:auto;order:0}
+  .side{grid-template-rows:1fr 1fr}
+}
+
+/* faixas duplas, sentidos opostos */
+.bands{position:relative;z-index:2;overflow:hidden;border-block:3px solid #111}
+.band{overflow:hidden;white-space:nowrap}
+.band .in{display:flex;width:max-content;animation:tick 30s linear infinite}
+.band.y{background:var(--amarelo);color:#111}
+.band.k{background:#050607;color:var(--amarelo);border-top:3px solid #111}
+.band.k .in{animation-direction:reverse}
+.band span{font-family:var(--display);font-weight:800;font-size:clamp(.95rem,2.8vw,1.2rem);padding:.8rem 1.6rem;letter-spacing:.02em}
+.band span::after{content:"⚡";margin-left:3.2rem;opacity:.8}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* LUZ LINEAR entre seções */
+.lane{position:relative;height:2px;background:rgba(255,255,255,.07);--p:0;z-index:3}
+.lane .tag,.lane .rider{display:none}
+.lane .line{position:absolute;top:0;left:calc(var(--p) * 135% - 35%);width:35%;height:2px;background:linear-gradient(90deg,transparent,#FFC400 50%,transparent);box-shadow:0 0 16px 2px rgba(255,196,0,.75)}
+.wh{transform-box:fill-box;transform-origin:center;transform:rotate(var(--rot,0deg))}
+
+main{overflow:hidden}
+section.sec{position:relative;padding:clamp(3.5rem,8vw,6rem) 0}
+
+/* vantagens: coluna | foto | coluna + faixa */
+.adv{display:grid;gap:1rem;margin-top:2.8rem;grid-template-columns:1fr}
+.adv-col{display:grid;gap:1rem;align-content:stretch}
+.adv-photo{position:relative;border-radius:30px;overflow:hidden;min-height:420px;border:1px solid var(--linha);isolation:isolate;order:-1}
+.adv-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,11,13,.88));}
+.adv-photo figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:1.4rem;text-align:center;font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.2}
+.adv-photo figcaption small{display:block;font-family:var(--texto);font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--amarelo);margin-bottom:.35rem}
+.adv-photo::before{content:"";position:absolute;inset:0;z-index:3;border-radius:30px;pointer-events:none;box-shadow:inset 0 0 0 2px rgba(255,196,0,.55)}
+.ac{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7rem;padding:1.6rem 1.4rem;border-radius:var(--raio);background:linear-gradient(180deg,var(--grafite-2),var(--grafite));border:1px solid var(--linha);transition:border-color .25s,transform .25s}
+.ac:hover{border-color:var(--amarelo);transform:translateY(-3px)}
+.ac .top{display:flex;align-items:center;gap:.8rem}
+.ac .ico{width:1.6rem;height:1.6rem;color:var(--amarelo);padding:.65rem;box-sizing:content-box;border-radius:16px;background:rgba(255,196,0,.1);border:1px solid rgba(255,196,0,.3)}
+.ac .nn{font-family:var(--display);font-weight:800;font-size:1rem;color:var(--ciano);letter-spacing:.08em}
+.ac h3{font-size:1.25rem}
+.ac p{color:var(--mudo);font-size:.96rem;max-width:36ch}
+.adv-wide{display:flex;flex-direction:column;align-items:center;text-align:center;gap:.8rem;padding:1.8rem 1.4rem;border-radius:var(--raio);background:var(--amarelo);color:#111}
+.adv-wide .ico{width:2rem;height:2rem;padding:.7rem;box-sizing:content-box;border-radius:18px;background:#111;color:var(--amarelo)}
+.adv-wide h3{font-size:1.5rem}
+.adv-wide p{max-width:60ch;font-weight:600;color:#2a2410}
+.adv-wide .nn{font-family:var(--display);font-weight:800;font-size:.9rem;letter-spacing:.1em}
+@media(min-width:900px){
+  .adv{grid-template-columns:1fr minmax(0,380px) 1fr;gap:1.4rem}
+  .adv-photo{order:0;min-height:0;grid-row:span 1}
+  .adv-wide{grid-column:1/-1;flex-direction:row;justify-content:center;text-align:center;gap:1.6rem;padding:1.8rem 2.4rem}
+  .adv-col.l .ac{align-items:flex-end;text-align:right}
+  .adv-col.r .ac{align-items:flex-start;text-align:left}
+  .adv-col.l .top{flex-direction:row-reverse}
+  .ac{flex:1;justify-content:center}
+}
+
+/* simulador */
+.calc{background:linear-gradient(180deg,var(--grafite),var(--asfalto));border-block:1px solid var(--linha)}
+.calc-grid{display:grid;gap:1.2rem;margin-top:2.6rem;max-width:1060px;margin-inline:auto}
+.dash,.res{border-radius:30px;padding:1.6rem;background:#050607;border:1px solid var(--linha)}
+.dash{box-shadow:inset 0 0 60px rgba(56,232,255,.06)}
+.dash label{display:block;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mudo)}
+.dash .row{margin-bottom:1.6rem}
+.dash .rowtop{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.dash output{white-space:nowrap;font-family:var(--display);font-weight:800;font-size:1.6rem;color:var(--ciano);text-shadow:0 0 14px rgba(56,232,255,.5)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin-top:.4rem}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--ciano) var(--p,30%),var(--grafite-2) var(--p,30%))}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:var(--grafite-2)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--ciano)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--amarelo);border:4px solid #0A0B0D;box-shadow:0 0 0 2px var(--amarelo)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--amarelo);border:4px solid #0A0B0D;box-shadow:0 0 0 2px var(--amarelo)}
+details.adj{border-top:1px dashed var(--linha);padding-top:1rem;font-size:.9rem;color:var(--mudo)}
+details.adj summary{cursor:pointer;font-weight:700;color:var(--osso)}
+.adj-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1rem}
+.adj-grid label{font-size:.7rem}
+.adj-grid input{width:100%;margin-top:.3rem;padding:.6rem .7rem;border-radius:10px;border:1px solid var(--linha);background:var(--grafite);color:var(--osso);font:inherit;font-weight:700}
+.res{display:flex;flex-direction:column;justify-content:center;gap:1.3rem}
+.bar .t{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem;margin-bottom:.45rem}
+.bar .t b{font-family:var(--display);font-weight:800}
+.bar .btrack{height:22px;border-radius:12px;background:var(--grafite-2);overflow:hidden}
+.bar .fill{height:100%;border-radius:12px;width:0;transition:width .6s var(--ease)}
+.fill.gas{background:repeating-linear-gradient(135deg,#ff5a4d 0 10px,#e0463a 10px 20px)}
+.fill.ele{background:var(--ciano);box-shadow:0 0 16px rgba(56,232,255,.6)}
+.big{padding:1.3rem;border-radius:20px;background:var(--amarelo);color:#111;text-align:center}
+.big small{font-weight:800;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase}
+.big strong{display:block;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,10vw,3.6rem);line-height:1.05;margin:.2rem 0}
+.big span{font-weight:700;font-size:.95rem}
+.res .btn{width:100%}
+.nota{font-size:.8rem;color:var(--mudo);text-align:center}
+@media(min-width:900px){.calc-grid{grid-template-columns:1fr 1fr;gap:1.6rem}.dash,.res{padding:2.2rem}}
+
+/* modelos: 4x2 */
+.models{display:grid;gap:1rem;margin-top:2.6rem;grid-template-columns:1fr 1fr}
+.mod{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:var(--grafite)}
+.mod img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.mod:hover img{transform:scale(1.07)}
+.mod figcaption{position:absolute;left:0;right:0;bottom:0;padding:2.6rem .9rem .9rem;background:linear-gradient(transparent,rgba(10,11,13,.94));font-weight:700;font-size:.84rem;line-height:1.3;text-align:center}
+@media(min-width:900px){.models{grid-template-columns:repeat(4,1fr)}}
+
+/* carrossel */
+.car{background:var(--grafite);border-block:1px solid var(--linha);overflow:hidden}
+.track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:2.6rem max(1.625rem,calc((100vw - var(--max))/2)) 1rem;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding-inline:max(1.625rem,calc((100vw - var(--max))/2))}
+.track::-webkit-scrollbar{display:none}
+.track .vid{flex:0 0 min(76vw,300px);scroll-snap-align:start;cursor:pointer}
+.car-ctrl{display:flex;justify-content:center;align-items:center;gap:1.4rem;margin-top:1.4rem}
+.car-ctrl button{width:52px;height:52px;border-radius:50%;border:2px solid var(--linha);display:grid;place-items:center;transition:.2s}
+.car-ctrl button:hover{background:var(--amarelo);color:#111;border-color:var(--amarelo)}
+.dots{display:flex;gap:.5rem}
+.dots i{width:8px;height:8px;border-radius:8px;background:var(--linha);transition:.3s}
+.dots i.on{width:28px;background:var(--amarelo)}
+.play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .2s;background:rgba(0,0,0,.3)}
+.vid.paused .play{opacity:1}
+.play span{width:64px;height:64px;border-radius:50%;background:var(--amarelo);color:#111;display:grid;place-items:center}
+
+/* por dentro */
+.inside{max-width:400px;margin:2.6rem auto 0}
+.inside .stage{width:100%}
+.list{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:2rem}
+.list button{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;border:3px solid transparent;opacity:.6;transition:.25s}
+.list button img{width:100%;height:100%;object-fit:cover}
+.list button.on{border-color:var(--amarelo);opacity:1;transform:translateY(-4px)}
+.list button b{position:absolute;left:6px;top:3px;font-family:var(--display);font-size:.85rem;text-shadow:0 1px 6px #000}
+.checks3{list-style:none;display:grid;gap:.8rem;margin:3rem auto 0;max-width:980px}
+.checks3 li{display:flex;flex-direction:column;align-items:center;gap:.7rem;text-align:center;padding:1.4rem 1rem;border-radius:var(--raio);background:var(--grafite);border:1px solid var(--linha);font-weight:700}
+.checks3 .ico{width:1.8rem;height:1.8rem;color:var(--ciano)}
+@media(min-width:760px){.checks3{grid-template-columns:repeat(3,1fr);gap:1rem}}
+
+/* oficina: [foto][texto][foto] */
+.oficina{background:var(--amarelo);color:#111;clip-path:polygon(0 0,50% 4vw,100% 0,100% calc(100% - 4vw),50% 100%,0 calc(100% - 4vw));padding:calc(4vw + 4rem) 0 calc(4vw + 4.5rem)}
+.oficina .eyebrow{color:#111}
+.oficina h2{max-width:16ch}
+.oficina .lead{color:#2d2812}
+.of-grid{display:grid;gap:1.6rem;grid-template-columns:1fr 1fr;grid-template-areas:"txt txt" "a b";align-items:center}
+.of-txt{grid-area:txt;text-align:center}
+.of-a{grid-area:a}.of-b{grid-area:b}
+.of-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:3px solid #111}
+.of-list{list-style:none;display:grid;gap:.8rem;margin:1.8rem auto 2rem;max-width:380px;text-align:left}
+.of-list li{display:flex;gap:.9rem;align-items:center;font-weight:700}
+.of-list .ico{width:2.1rem;height:2.1rem;padding:.45rem;border-radius:10px;background:#111;color:var(--amarelo)}
+@media(min-width:900px){.of-grid{grid-template-columns:1fr 1.25fr 1fr;grid-template-areas:"a txt b";gap:2.6rem}}
+
+/* clientes: duas linhas em sentidos opostos */
+.prova{overflow:hidden}
+.marqs{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:2.6rem;overflow:hidden}
+.marq{display:flex;width:max-content;gap:1rem;animation:marq 50s linear infinite}
+.marq.rev{animation-direction:reverse}
+.marqs:hover .marq{animation-play-state:paused}
+.marq img{width:170px;aspect-ratio:3/4;object-fit:cover;border-radius:20px;border:1px solid var(--linha)}
+@keyframes marq{to{transform:translateX(calc(-50% - .5rem))}}
+@media(min-width:900px){.marq img{width:210px}}
+
+/* passos */
+.steps{display:grid;gap:1.2rem;margin-top:3rem;position:relative}
+.step{position:relative;padding:4.6rem 1.6rem 2rem;border-radius:var(--raio);background:var(--grafite);border:1px solid var(--linha);text-align:center}
+.step .num{position:absolute;left:50%;top:1.2rem;transform:translateX(-50%);width:3rem;height:3rem;display:grid;place-items:center;border-radius:50%;background:var(--amarelo);color:#111;font-family:var(--display);font-weight:800;font-size:1.1rem}
+.step p{color:var(--mudo);margin-top:.6rem}
+@media(min-width:900px){
+  .steps{grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .steps::before{content:"";position:absolute;left:16%;right:16%;top:2.7rem;border-top:3px dashed var(--linha)}
+}
+
+/* faq */
+.faq{display:grid;gap:.8rem;margin:2.6rem auto 0;max-width:820px}
+.faq details{border-radius:20px;background:var(--grafite);border:1px solid var(--linha);transition:border-color .2s}
+.faq details[open]{border-color:var(--amarelo)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.2rem 1.5rem;font-weight:800;font-size:1.02rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--display);font-size:1.7rem;color:var(--amarelo);transition:transform .25s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{padding:0 1.5rem 1.4rem;color:var(--mudo)}
+
+/* lojas */
+.local{background:var(--grafite);border-block:1px solid var(--linha)}
+.tabs{display:flex;justify-content:center;margin-top:1.8rem}
+.tabs-in{display:inline-flex;gap:.4rem;padding:.35rem;border-radius:999px;background:var(--asfalto);border:1px solid var(--linha);max-width:100%}
+.tabs button{padding:.7rem 1.3rem;border-radius:999px;font-weight:800;font-size:.95rem;color:var(--mudo);transition:.2s;min-height:46px}
+.tabs button[aria-selected="true"]{background:var(--amarelo);color:#111}
+.loja[hidden]{display:none}
+.loc-grid{display:grid;gap:1.2rem;margin-top:1.8rem;max-width:1060px;margin-inline:auto;grid-template-areas:"card" "photo" "map"}
+.loc-card{grid-area:card;border-radius:var(--raio);background:var(--asfalto);border:1px solid var(--linha);padding:1.8rem}
+.fachada{grid-area:photo;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);aspect-ratio:3/4}
+.fachada img{width:100%;height:100%;object-fit:cover}
+.map{grid-area:map;border-radius:var(--raio);overflow:hidden;border:1px solid var(--linha);min-height:340px;background:var(--asfalto)}
+.map iframe{width:100%;height:100%;min-height:340px;border:0;filter:grayscale(.3) contrast(1.05)}
+.lstatus{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;font-size:.85rem;margin-bottom:1rem;color:var(--mudo)}
+.lstatus i{width:9px;height:9px;border-radius:50%;background:#7a7f89}
+.lstatus.open{color:var(--osso)}.lstatus.open i{background:#34f58b}
+.loc-card address{font-style:normal;font-weight:700;font-size:1.1rem;display:flex;gap:.7rem}
+.loc-card address .ico{color:var(--amarelo);margin-top:.25rem}
+.hours{list-style:none;margin:1.3rem 0;display:grid}
+.hours li{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px dashed var(--linha);color:var(--mudo);font-weight:600}
+.hours li.hoje{color:var(--osso);font-weight:800}
+.hours li.hoje span:first-child::after{content:" • hoje";color:var(--ciano);font-size:.8rem}
+.loc-btns{display:grid;gap:.6rem}
+.loc-btns .btn{width:100%;min-height:50px;padding:.7rem 1rem;font-size:.92rem}
+@media(min-width:900px){
+  .loc-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"card photo" "map map";align-items:stretch}
+  .fachada{aspect-ratio:auto;min-height:560px}
+  .map,.map iframe{min-height:380px}
+}
+
+/* final + rodapé */
+.final{text-align:center;overflow:hidden;background:radial-gradient(700px 400px at 50% 100%,rgba(255,196,0,.2),transparent 70%),var(--asfalto)}
+.final h2{font-size:clamp(2.2rem,8vw,4.6rem);max-width:15ch}
+.final p{color:var(--mudo);max-width:46ch;margin:0 auto 2rem}
+.fone{display:block;margin-top:1.2rem;font-family:var(--display);font-weight:600;color:var(--mudo);font-size:1.05rem;text-decoration:none}
+footer{border-top:1px solid var(--linha);padding:2.8rem 0 7rem;color:var(--mudo);font-size:.92rem;text-align:center}
+.foot{display:grid;gap:1.8rem;justify-items:center}
+.foot img{height:56px;width:auto;margin:0 auto .8rem}
+.foot h4{font-family:var(--display);font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;color:var(--osso);margin-bottom:.8rem}
+.foot a{display:block;text-decoration:none;padding:.25rem 0}
+.foot a:hover{color:var(--amarelo)}
+.logotop{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--linha)}
+.logotop a{display:inline;font-weight:800;color:#FF7A00;text-decoration:none}
+@media(min-width:800px){.foot{grid-template-columns:repeat(3,1fr);align-items:start}footer{padding-bottom:3rem}}
+.fab{position:fixed;left:1rem;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:60;box-shadow:0 14px 40px -8px #000}
+@media(min-width:900px){.fab{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  .marq{width:auto;overflow-x:auto}
+  .needle{transform:rotate(30deg)}
+  #intro{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="scooter" viewBox="0 0 140 80" overflow="visible">
+      <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M30 56 L38 33 H66 L71 52 H97 L106 23 M97 19 H116"/>
+        <g class="wh"><circle cx="30" cy="60" r="14"/><path d="M30 50v20M20 60h20" stroke-width="2.5"/></g>
+        <g class="wh"><circle cx="112" cy="60" r="14"/><path d="M112 50v20M102 60h20" stroke-width="2.5"/></g>
+      </g>
+      <path d="M40 27h22" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="116" cy="29" r="4.5" fill="#38E8FF"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l9-12h-6.5z"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H19v14H6.5A2.5 2.5 0 0 1 4 16.5z"/><path d="M19 9.5h-4.5a2 2 0 0 0 0 4H19"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19c3-5 6-8 10-10"/></symbol>
+    <symbol id="i-seat" viewBox="0 0 24 24"><path d="M6 4h5l1 8h6a2 2 0 0 1 2 2v2H8a2 2 0 0 1-2-2z"/><path d="M8 20h12"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="m10 14 2 2 4-5"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.6 3 7.7 7 9.5 4-1.8 7-4.9 7-9.5V6z"/><path d="m9 12 2.3 2.3L15.5 10"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h11v10H2zM13 9h4.5l3.5 3.5V16h-8"/><circle cx="6.5" cy="17.5" r="2"/><circle cx="16.5" cy="17.5" r="2"/></symbol>
+    <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.8 4.8L21 13l-8 8-3-3-6-1 4-4-2-6 4-3z" transform="translate(0 -1) scale(.96)"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.8 2.7 5.2 5.5 5.6l1.4-1.6-2-1-1 .6a4 4 0 0 1-1.9-1.9l.6-1-1-2z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="m17 9.5 4 5M21 9.5l-4 5"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<!-- INTRO -->
+<div id="intro" role="dialog" aria-label="Abertura">
+  <div class="half l"></div><div class="half r"></div>
+  <div class="glow"></div>
+  <div class="streaks" aria-hidden="true"><i style="top:22%;animation-delay:.1s"></i><i style="top:30%;animation-delay:.25s"></i><i style="top:38%;animation-delay:.4s"></i><i style="top:62%;animation-delay:.2s"></i><i style="top:70%;animation-delay:.35s"></i><i style="top:78%;animation-delay:.5s"></i></div>
+  <div class="core">
+    <img src="assets/img/logo.png" alt="MotoElétrica - Praticidade ao seu alcance" width="340" height="198">
+    <div class="ibar" aria-hidden="true"><div class="lbl"><span>Carregando</span><b id="ipct">0%</b></div><div class="t"><div class="f" id="ifill"></div></div></div>
+  </div>
+  <div class="ride" aria-hidden="true"><svg viewBox="0 0 140 80" id="irider"><use href="#scooter"/></svg></div>
+  <button class="skip" type="button" id="iskip">Pular</button>
+</div>
+
+<header class="hud">
+  <div class="wrap">
+    <a class="hud-logo" href="#topo" aria-label="MotoElétrica - início"><img src="assets/img/logo.png" alt="MotoElétrica" width="58" height="34"></a>
+    <div class="bat" aria-hidden="true">
+      <span class="bat-lbl">Carga</span>
+      <span class="bat-cells"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="bat-pct" id="batPct">0%</span>
+    </div>
+    <a class="btn btn-zap js-zap" href="#" data-msg="Olá! Vim pelo site da MotoElétrica e quero falar com um especialista.">
+      <svg class="ico"><use href="#i-zap"/></svg><span class="hud-cta-txt">Chamar no WhatsApp</span><span class="sr">WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<main id="topo">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="status rv" id="status"><i></i><span id="statusTxt">Nova Iguaçu · RJ</span></div>
+    <h1 class="rv" style="--d:.05s">Pare de <span class="strike">gastar caro</span> pra rodar na cidade.</h1>
+    <p class="lead rv" style="--d:.1s">Scooters e motos elétricas com <strong>1 ano de garantia</strong>, livres de habilitação, oficina própria e entrega em todo o RJ. Autonomia, economia e mobilidade inteligente.</p>
+    <div class="hero-cta rv" style="--d:.15s">
+      <a class="btn btn-zap js-zap" href="#" data-msg="Olá! Vim pelo site e quero testar uma moto elétrica. Pode me ajudar?"><svg class="ico"><use href="#i-zap"/></svg>Quero testar uma scooter elétrica</a>
+      <a class="btn btn-line" href="#economia">Quanto vou economizar?<svg class="ico"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="trio mirror">
+      <div class="side"><div class="sc"><b>1 ano</b><span>de garantia em todos os modelos</span></div><div class="sc"><b>Zero</b><span>habilitação exigida*</span></div></div>
+      <div class="stage">
+        <div class="vid" id="heroVid">
+          <video src="assets/video/destaque.mp4" poster="assets/video/destaque.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Cliente apresentando a MotoElétrica e as scooters elétricas"></video>
+          <span class="ready">READY</span>
+          <button class="snd" type="button" aria-label="Ativar o som do vídeo" aria-pressed="false"><svg class="ico"><use href="#i-mute"/></svg></button>
+          <div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div>
+        </div>
+        <div class="gauge" aria-hidden="true">
+          <svg viewBox="0 0 160 100">
+            <defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#38E8FF"/><stop offset="1" stop-color="#FFC400"/></linearGradient></defs>
+            <path d="M16 84 A64 64 0 0 1 144 84" fill="none" stroke="#2A2E36" stroke-width="10" stroke-linecap="round"/>
+            <path d="M16 84 A64 64 0 0 1 144 84" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="150 300"/>
+            <g class="needle"><path d="M80 80 L80 30" stroke="#F4F2EA" stroke-width="3.5" stroke-linecap="round"/></g>
+            <circle cx="80" cy="80" r="7" fill="#FFC400"/>
+            <text x="80" y="66" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="16" fill="#F4F2EA">32</text>
+          </svg>
+          <small>km/h · sem barulho</small>
+        </div>
+      </div>
+      <div class="side"><div class="sc"><b>RJ</b><span>entrega em todo o estado</span></div><div class="sc"><b>Oficina</b><span>própria e equipe técnica</span></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="bands" aria-hidden="true">
+  <div class="band y"><div class="in"><span>LIVRE DE HABILITAÇÃO</span><span>1 ANO DE GARANTIA</span><span>ENTREGA EM TODO O RJ</span><span>OFICINA PRÓPRIA</span><span>PAGAMENTO FACILITADO</span><span>ATACADO &amp; VAREJO</span><span>LIVRE DE HABILITAÇÃO</span><span>1 ANO DE GARANTIA</span><span>ENTREGA EM TODO O RJ</span><span>OFICINA PRÓPRIA</span><span>PAGAMENTO FACILITADO</span><span>ATACADO &amp; VAREJO</span></div></div>
+  <div class="band k"><div class="in"><span>SEM POSTO</span><span>SEM BARULHO</span><span>SEM IPVA</span><span>SEM COMPLICAÇÃO</span><span>COM AUTONOMIA</span><span>COM ECONOMIA</span><span>SEM POSTO</span><span>SEM BARULHO</span><span>SEM IPVA</span><span>SEM COMPLICAÇÃO</span><span>COM AUTONOMIA</span><span>COM ECONOMIA</span></div></div>
+</div>
+
+<div class="lane" data-km="01" data-name="Vantagens" aria-hidden="true"><span class="tag l"><b>KM</b> 01</span><span class="tag r">Vantagens</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- VANTAGENS -->
+<section class="sec" id="vantagens">
+  <div class="wrap">
+    <span class="eyebrow rv">5 vantagens</span>
+    <h2 class="rv">Cinco motivos pra trocar o posto pela tomada.</h2>
+    <p class="lead rv">Quem roda de moto elétrica na cidade sente no bolso já no primeiro mês. Veja o que muda no seu dia a dia.</p>
+    <div class="adv mirror">
+      <div class="adv-col l">
+        <article class="ac"><div class="top"><svg class="ico"><use href="#i-wallet"/></svg><span class="nn">01</span></div><h3>Economia garantida</h3><p>Gaste muito menos com abastecimento e manutenção. Seu bolso agradece todo mês.</p></article>
+        <article class="ac"><div class="top"><svg class="ico"><use href="#i-leaf"/></svg><span class="nn">02</span></div><h3>Sustentável e silenciosa</h3><p>Sem poluição, sem barulho: apenas você e o caminho.</p></article>
+      </div>
+      <figure class="adv-photo"><img src="assets/img/modelo-2.jpg" alt="Scooter elétrica branca com detalhes pretos na vitrine da loja" loading="lazy"><figcaption><small>Livre de habilitação</small>Autonomia, economia e mobilidade</figcaption></figure>
+      <div class="adv-col r">
+        <article class="ac"><div class="top"><svg class="ico"><use href="#i-seat"/></svg><span class="nn">03</span></div><h3>Conforto no dia a dia</h3><p>Prática pra ir ao trabalho, aos estudos ou resolver tudo na rua rapidinho.</p></article>
+        <article class="ac"><div class="top"><svg class="ico"><use href="#i-doc"/></svg><span class="nn">04</span></div><h3>Zero dor de cabeça com documentação</h3><p>Nada de IPVA e processos complicados. Facilidade sempre, da compra ao dia a dia.</p></article>
+      </div>
+      <article class="adv-wide"><svg class="ico"><use href="#i-chip"/></svg><div><span class="nn">05</span><h3>Tecnologia e estilo</h3><p>Visual moderno, carregamento simples e desempenho que surpreende. Painel digital, partida por chave e farol de LED.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<div class="lane" data-km="02" aria-hidden="true"><span class="tag l"><b>KM</b> 02</span><span class="tag r">Simulador</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- CALCULADORA -->
+<section class="sec calc" id="economia">
+  <div class="wrap">
+    <span class="eyebrow rv">Simulador</span>
+    <h2 class="rv">Quanto você deixa no posto <mark>todo mês?</mark></h2>
+    <p class="lead rv">Ajuste os quilômetros que você roda e veja a estimativa de economia ao trocar a gasolina pela tomada.</p>
+    <div class="calc-grid mirror">
+      <div class="dash">
+        <div class="row"><div class="rowtop"><label for="km">Quilômetros por dia</label><output id="kmO">30 km</output></div><input type="range" id="km" min="5" max="120" step="5" value="30"></div>
+        <div class="row"><div class="rowtop"><label for="dias">Dias rodando por mês</label><output id="diasO">26 dias</output></div><input type="range" id="dias" min="8" max="31" step="1" value="26"></div>
+        <details class="adj"><summary>Ajustar premissas</summary>
+          <div class="adj-grid">
+            <div><label for="pg">Gasolina (R$/litro)</label><input id="pg" type="number" step="0.1" min="1" value="6.20" inputmode="decimal"></div>
+            <div><label for="kl">Moto a gasolina (km/litro)</label><input id="kl" type="number" step="1" min="5" value="35" inputmode="decimal"></div>
+            <div><label for="pk">Energia (R$/kWh)</label><input id="pk" type="number" step="0.05" min="0.1" value="1.00" inputmode="decimal"></div>
+            <div><label for="ck">Elétrica (kWh/km)</label><input id="ck" type="number" step="0.005" min="0.005" value="0.02" inputmode="decimal"></div>
+          </div>
+        </details>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="bar"><div class="t"><span>Moto a gasolina</span><b id="gasV">R$ 0</b></div><div class="btrack"><div class="fill gas" id="gasB"></div></div></div>
+        <div class="bar"><div class="t"><span>Moto elétrica</span><b id="eleV">R$ 0</b></div><div class="btrack"><div class="fill ele" id="eleB"></div></div></div>
+        <div class="big"><small>Economia estimada</small><strong id="econ">R$ 0</strong><span id="econAno">por mês</span></div>
+        <a class="btn btn-zap js-zap" id="calcZap" href="#" data-msg="Olá! Fiz a simulação no site e quero saber quais modelos combinam comigo."><svg class="ico"><use href="#i-zap"/></svg>Quero essa economia no meu bolso</a>
+        <p class="nota">Estimativa com valores médios (editáveis em “Ajustar premissas”). O consumo real varia conforme modelo, peso e trajeto.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="lane" data-km="03" aria-hidden="true"><span class="tag l"><b>KM</b> 03</span><span class="tag r">Modelos</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- MODELOS -->
+<section class="sec" id="modelos">
+  <div class="wrap">
+    <span class="eyebrow rv">Na loja</span>
+    <h2 class="rv">Escolha o seu entre scooters e motos elétricas.</h2>
+    <p class="lead rv">Alguns dos modelos que você encontra na nossa loja em Nova Iguaçu. Cores e disponibilidade mudam, confirme com um especialista.</p>
+    <div class="models mirror">
+      <figure class="mod"><img src="assets/img/modelo-3.jpg" alt="Scooter elétrica verde com cesto frontal" loading="lazy"><figcaption>Verde e preto, com cesto e banco duplo</figcaption></figure>
+      <figure class="mod"><img src="assets/img/modelo-5.jpg" alt="Scooter elétrica branca de frente" loading="lazy"><figcaption>Branca, com design urbano</figcaption></figure>
+      <figure class="mod"><img src="assets/img/modelo-1.jpg" alt="Traseira de scooter elétrica verde com farol traseiro" loading="lazy"><figcaption>Traseira com luz de freio e encosto</figcaption></figure>
+      <figure class="mod"><img src="assets/img/modelo-6.jpg" alt="Traseira de scooter elétrica branca com lanterna vermelha" loading="lazy"><figcaption>Traseira com lanterna e baú</figcaption></figure>
+      <figure class="mod"><img src="assets/img/modelo-7.jpg" alt="Partida por chave de uma moto elétrica" loading="lazy"><figcaption>Partida por chave, simples assim</figcaption></figure>
+      <figure class="mod"><img src="assets/img/modelo-4.jpg" alt="Painel digital de uma moto elétrica" loading="lazy" style="object-position:50% 35%"><figcaption>Painel digital: velocidade e bateria</figcaption></figure>
+      <figure class="mod"><img src="assets/img/modelo-2.jpg" alt="Scooter elétrica branca na vitrine" loading="lazy"><figcaption>Linha branca, detalhes em preto</figcaption></figure>
+      <figure class="mod"><img src="assets/img/fachada.jpg" alt="Fachada da loja MotoElétrica em Nova Iguaçu com scooters na calçada" loading="lazy"><figcaption>Nossa loja em Nova Iguaçu</figcaption></figure>
+    </div>
+    <div class="center rv"><a class="btn btn-zap js-zap" href="#" data-msg="Olá! Quero saber quais modelos e cores vocês têm disponíveis."><svg class="ico"><use href="#i-zap"/></svg>Perguntar modelos e cores disponíveis</a></div>
+  </div>
+</section>
+
+<div class="lane" data-km="04" aria-hidden="true"><span class="tag l"><b>KM</b> 04</span><span class="tag r">Vídeos</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- CARROSSEL -->
+<section class="sec car" id="videos">
+  <div class="wrap">
+    <span class="eyebrow rv">Direto da loja</span>
+    <h2 class="rv">Veja rodando de verdade.</h2>
+    <p class="lead rv">Vídeos gravados na nossa loja em Nova Iguaçu. Toque pra pausar.</p>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Carrossel de vídeos">
+    <div class="vid"><video src="assets/video/carrossel-1.mp4" poster="assets/video/carrossel-1.jpg" muted loop playsinline preload="none" aria-label="Vídeo 1 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-2.mp4" poster="assets/video/carrossel-2.jpg" muted loop playsinline preload="none" aria-label="Vídeo 2 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-3.mp4" poster="assets/video/carrossel-3.jpg" muted loop playsinline preload="none" aria-label="Vídeo 3 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-4.mp4" poster="assets/video/carrossel-4.jpg" muted loop playsinline preload="none" aria-label="Vídeo 4 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-5.mp4" poster="assets/video/carrossel-5.jpg" muted loop playsinline preload="none" aria-label="Vídeo 5 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-6.mp4" poster="assets/video/carrossel-6.jpg" muted loop playsinline preload="none" aria-label="Vídeo 6 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-7.mp4" poster="assets/video/carrossel-7.jpg" muted loop playsinline preload="none" aria-label="Vídeo 7 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+  </div>
+  <div class="car-ctrl"><button type="button" id="prev" aria-label="Vídeo anterior"><svg class="ico"><use href="#i-left"/></svg></button><div class="dots" id="dots" aria-hidden="true"></div><button type="button" id="next" aria-label="Próximo vídeo"><svg class="ico"><use href="#i-arrow"/></svg></button></div>
+</section>
+
+<div class="lane" data-km="05" aria-hidden="true"><span class="tag l"><b>KM</b> 05</span><span class="tag r">Por dentro</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- POR DENTRO -->
+<section class="sec" id="detalhes">
+  <div class="wrap">
+    <span class="eyebrow rv">Por dentro</span>
+    <h2 class="rv">Conheça cada detalhe antes de decidir.</h2>
+    <p class="lead rv">Painel, partida, baú, carregamento: tudo mostrado de perto, sem enrolação.</p>
+    <div class="inside rv">
+      <div class="stage">
+        <div class="vid" id="detVid">
+          <video id="detVideo" src="assets/video/detalhe-1.mp4" poster="assets/video/detalhe-1.jpg" muted loop playsinline preload="none" aria-label="Vídeo de detalhes dos modelos"></video>
+          <button class="snd" type="button" aria-label="Ativar o som do vídeo" aria-pressed="false"><svg class="ico"><use href="#i-mute"/></svg></button>
+          <div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div>
+        </div>
+      </div>
+      <div class="list" id="list">
+        <button type="button" class="on" data-i="1" aria-label="Vídeo 1"><img src="assets/video/detalhe-1.jpg" alt="" loading="lazy"><b>1</b></button>
+        <button type="button" data-i="2" aria-label="Vídeo 2"><img src="assets/video/detalhe-2.jpg" alt="" loading="lazy"><b>2</b></button>
+        <button type="button" data-i="3" aria-label="Vídeo 3"><img src="assets/video/detalhe-3.jpg" alt="" loading="lazy"><b>3</b></button>
+        <button type="button" data-i="4" aria-label="Vídeo 4"><img src="assets/video/detalhe-4.jpg" alt="" loading="lazy"><b>4</b></button>
+        <button type="button" data-i="5" aria-label="Vídeo 5"><img src="assets/video/detalhe-5.jpg" alt="" loading="lazy"><b>5</b></button>
+      </div>
+    </div>
+    <ul class="checks3 mirror">
+      <li><svg class="ico"><use href="#i-chip"/></svg>Painel digital com velocidade e nível de bateria</li>
+      <li><svg class="ico"><use href="#i-bolt"/></svg>Carregamento simples, direto na tomada</li>
+      <li><svg class="ico"><use href="#i-seat"/></svg>Baú espaçoso e banco confortável</li>
+    </ul>
+    <div class="center rv"><a class="btn btn-zap js-zap" href="#" data-msg="Olá! Vi os vídeos no site e quero fazer um teste de uma moto elétrica."><svg class="ico"><use href="#i-zap"/></svg>Quero fazer um teste</a></div>
+  </div>
+</section>
+
+<div class="lane" data-km="06" aria-hidden="true"><span class="tag l"><b>KM</b> 06</span><span class="tag r">Oficina</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- OFICINA -->
+<section class="oficina" id="oficina">
+  <div class="wrap of-grid mirror">
+    <img class="of-a" src="assets/img/oficina-1.jpg" alt="Técnico da MotoElétrica fazendo manutenção em uma moto elétrica na oficina" loading="lazy">
+    <div class="of-txt">
+      <span class="eyebrow">Pós-venda de verdade</span>
+      <h2>Comprou aqui, quem resolve também está aqui.</h2>
+      <p class="lead">A loja onde você compra tem oficina especializada. Nosso suporte resolve tudo, com atendimento ágil e uma experiência premium.</p>
+      <ul class="of-list">
+        <li><svg class="ico"><use href="#i-shield"/></svg>1 ano de garantia em todos os modelos</li>
+        <li><svg class="ico"><use href="#i-tool"/></svg>Oficina própria e equipe técnica dedicada</li>
+        <li><svg class="ico"><use href="#i-truck"/></svg>Entrega rápida em todo o RJ</li>
+      </ul>
+      <a class="btn btn-dark js-zap" href="#" data-msg="Olá! Quero saber mais sobre a garantia e a oficina da MotoElétrica."><svg class="ico"><use href="#i-zap"/></svg>Falar com a equipe técnica</a>
+    </div>
+    <img class="of-b" src="assets/img/oficina-2.jpg" alt="Técnico trabalhando em uma moto elétrica na oficina da loja" loading="lazy">
+  </div>
+</section>
+
+<div class="lane" data-km="07" aria-hidden="true"><span class="tag l"><b>KM</b> 07</span><span class="tag r">Clientes</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- CLIENTES -->
+<section class="sec prova" id="clientes">
+  <div class="wrap">
+    <span class="eyebrow rv">Clientes</span>
+    <h2 class="rv">Cada cliente satisfeito é <mark>+1 sonho realizado.</mark></h2>
+    <p class="lead rv">Gente da nossa região que trocou o posto pela tomada e saiu rodando.</p>
+  </div>
+  <div class="marqs">
+    <div class="marq" data-n="1">
+      <img src="assets/img/cliente-01.jpg" alt="Cliente satisfeito ao lado da sua moto elétrica" loading="lazy"><img src="assets/img/cliente-02.jpg" alt="Cliente satisfeita sobre a sua scooter elétrica azul" loading="lazy"><img src="assets/img/cliente-03.jpg" alt="Cliente satisfeita com a sua nova moto elétrica" loading="lazy"><img src="assets/img/cliente-04.jpg" alt="Cliente satisfeita pilotando sua moto elétrica" loading="lazy"><img src="assets/img/cliente-05.jpg" alt="Cliente satisfeita sobre sua scooter elétrica branca e azul" loading="lazy">
+    </div>
+    <div class="marq rev" data-n="2">
+      <img src="assets/img/cliente-06.jpg" alt="Cliente satisfeito com sua moto elétrica" loading="lazy"><img src="assets/img/cliente-07.jpg" alt="Clientes satisfeitas ao lado da scooter elétrica azul" loading="lazy"><img src="assets/img/cliente-08.jpg" alt="Cliente satisfeita sobre sua moto elétrica" loading="lazy"><img src="assets/img/cliente-09.jpg" alt="Cliente satisfeita ao lado da sua moto elétrica" loading="lazy"><img src="assets/img/cliente-10.jpg" alt="Cliente satisfeita com o filho na scooter elétrica verde" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<div class="lane" data-km="08" aria-hidden="true"><span class="tag l"><b>KM</b> 08</span><span class="tag r">Como funciona</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- COMO FUNCIONA -->
+<section class="sec" id="como">
+  <div class="wrap">
+    <span class="eyebrow rv">Como funciona</span>
+    <h2 class="rv">Do primeiro “oi” até você rodando: 3 passos.</h2>
+    <div class="steps mirror">
+      <div class="step"><span class="num">01</span><h3>Fale com um especialista</h3><p>Chame no WhatsApp e conte como você roda no dia a dia. A gente indica o modelo certo pra sua rotina.</p></div>
+      <div class="step"><span class="num">02</span><h3>Escolha e faça um teste</h3><p>Venha à loja, conheça os modelos de perto e sinta como é rodar sem barulho e sem posto.</p></div>
+      <div class="step"><span class="num">03</span><h3>Receba onde você estiver</h3><p>Pagamento facilitado e entrega rápida em todo o RJ, com 1 ano de garantia desde o primeiro dia.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="lane" data-km="09" aria-hidden="true"><span class="tag l"><b>KM</b> 09</span><span class="tag r">Dúvidas</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- FAQ -->
+<section class="sec" id="duvidas">
+  <div class="wrap">
+    <span class="eyebrow rv">Dúvidas</span>
+    <h2 class="rv">O que todo mundo pergunta antes de comprar.</h2>
+    <div class="faq rv">
+      <details><summary>Preciso de habilitação?</summary><p>Nossos modelos são livres de habilitação, um dos grandes motivos de tanta gente trocar de moto por uma elétrica. Na hora da escolha, o especialista confirma o enquadramento do modelo que você quer.</p></details>
+      <details><summary>E se der algum problema depois da compra?</summary><p>Você tem 1 ano de garantia e conta com oficina própria e equipe técnica dedicada. O mesmo lugar que vende, resolve.</p></details>
+      <details><summary>Cabe no meu bolso?</summary><p>Temos pagamento facilitado, e a moto elétrica gasta muito menos com abastecimento e manutenção. Use o simulador acima pra ter uma ideia da economia e fale com a gente pra ver as condições.</p></details>
+      <details><summary>Vocês entregam na minha cidade?</summary><p>Entregamos em todo o RJ, de forma rápida. Chame no WhatsApp e informe o seu bairro.</p></details>
+      <details><summary>Qual a autonomia?</summary><p>Varia conforme o modelo. Como exemplo, o modelo X13 1000W chega a até 50 km por carga, 32 km/h e 200 kg de capacidade. Pergunte pelo modelo que você quer.</p></details>
+      <details><summary>Vendem no atacado?</summary><p>Sim, atendemos atacado e varejo. Chame no WhatsApp e fale com um especialista.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="lane" data-km="10" aria-hidden="true"><span class="tag l"><b>KM</b> 10</span><span class="tag r">Lojas</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- LOCAL -->
+<section class="sec local" id="local">
+  <div class="wrap">
+    <span class="eyebrow rv">Visite a loja</span>
+    <h2 class="rv">Duas lojas pra você conhecer de perto.</h2>
+    <div class="tabs rv"><div class="tabs-in" role="tablist" aria-label="Escolha a loja">
+      <button type="button" role="tab" id="tab1" aria-controls="loja1" aria-selected="true">Nova Iguaçu</button>
+      <button type="button" role="tab" id="tab2" aria-controls="loja2" aria-selected="false">Engenheiro Pedreira</button>
+    </div></div>
+
+    <div class="loc-grid loja" id="loja1" role="tabpanel" aria-labelledby="tab1">
+      <div class="loc-card">
+        <div class="lstatus" data-store="1"><i></i><span></span></div>
+        <address><svg class="ico"><use href="#i-pin"/></svg><span>R. Ministro Lafaiete de Andrade, 1225<br>Luz, Nova Iguaçu - RJ<br>CEP 26261-220</span></address>
+        <ul class="hours" data-store="1">
+          <li data-d="1"><span>Segunda-feira</span><span>10:00 - 19:00</span></li>
+          <li data-d="2"><span>Terça-feira</span><span>10:00 - 19:00</span></li>
+          <li data-d="3"><span>Quarta-feira</span><span>10:00 - 19:00</span></li>
+          <li data-d="4"><span>Quinta-feira</span><span>10:00 - 19:00</span></li>
+          <li data-d="5"><span>Sexta-feira</span><span>10:00 - 19:00</span></li>
+          <li data-d="6"><span>Sábado</span><span>10:00 - 19:00</span></li>
+          <li data-d="0"><span>Domingo</span><span>Fechada</span></li>
+        </ul>
+        <div class="loc-btns">
+          <a class="btn btn-zap js-zap" href="#" data-num="5521972550666" data-msg="Olá! Vi o site e quero falar com a loja de Nova Iguaçu."><svg class="ico"><use href="#i-zap"/></svg>WhatsApp (21) 97255-0666</a>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=R.+Ministro+Lafaiete+de+Andrade%2C+1225%2C+Luz%2C+Nova+Igua%C3%A7u+-+RJ%2C+26261-220"><svg class="ico"><use href="#i-pin"/></svg>Traçar rota</a>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.instagram.com/motoeletrica.novaiguacu"><svg class="ico"><use href="#i-ig"/></svg>@motoeletrica.novaiguacu</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="Mapa da loja MotoElétrica em Nova Iguaçu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=R.+Ministro+Lafaiete+de+Andrade%2C+1225%2C+Nova+Igua%C3%A7u+-+RJ%2C+26261-220&output=embed"></iframe></div>
+      <div class="fachada"><img src="assets/img/fachada.jpg" alt="Fachada da MotoElétrica Nova Iguaçu: portal amarelo, letreiro azul e scooters na calçada" loading="lazy"></div>
+    </div>
+
+    <div class="loc-grid loja" id="loja2" role="tabpanel" aria-labelledby="tab2" hidden>
+      <div class="loc-card">
+        <div class="lstatus" data-store="2"><i></i><span></span></div>
+        <address><svg class="ico"><use href="#i-pin"/></svg><span>Rua Francisco Antônio Russo, 36<br>Engenheiro Pedreira</span></address>
+        <ul class="hours" data-store="2">
+          <li data-d="1"><span>Segunda-feira</span><span>9:00 - 19:00</span></li>
+          <li data-d="2"><span>Terça-feira</span><span>9:00 - 19:00</span></li>
+          <li data-d="3"><span>Quarta-feira</span><span>9:00 - 19:00</span></li>
+          <li data-d="4"><span>Quinta-feira</span><span>9:00 - 19:00</span></li>
+          <li data-d="5"><span>Sexta-feira</span><span>9:00 - 19:00</span></li>
+          <li data-d="6"><span>Sábado</span><span>9:00 - 18:00</span></li>
+          <li data-d="0"><span>Domingo</span><span>Consulte no WhatsApp</span></li>
+        </ul>
+        <div class="loc-btns">
+          <a class="btn btn-zap js-zap" href="#" data-num="5521990018526" data-msg="Olá! Vi o site e quero falar com a loja de Engenheiro Pedreira."><svg class="ico"><use href="#i-zap"/></svg>WhatsApp (21) 99001-8526</a>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Rua+Francisco+Ant%C3%B4nio+Russo%2C+36%2C+Engenheiro+Pedreira%2C+RJ"><svg class="ico"><use href="#i-pin"/></svg>Traçar rota</a>
+          <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.instagram.com/motoeletrica.engpedreira/"><svg class="ico"><use href="#i-ig"/></svg>@motoeletrica.engpedreira</a>
+        </div>
+      </div>
+      <div class="map"><iframe title="Mapa da loja MotoElétrica em Engenheiro Pedreira" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+Francisco+Ant%C3%B4nio+Russo%2C+36%2C+Engenheiro+Pedreira%2C+RJ&output=embed"></iframe></div>
+      <div class="fachada"><img src="assets/img/fachada-2.jpg" alt="Fachada da MotoElétrica Engenheiro Pedreira: letreiro preto e amarelo e scooters coloridas na calçada" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<div class="lane" data-km="11" aria-hidden="true"><span class="tag l"><b>KM</b> 11</span><span class="tag r">Chegada</span><div class="line"></div><div class="rider"><svg viewBox="0 0 140 80"><use href="#scooter"/></svg></div></div>
+
+<!-- CTA FINAL -->
+<section class="sec final">
+  <div class="wrap">
+    <h2 class="rv">Sua próxima moto não precisa de posto.</h2>
+    <p class="rv">Fale com um especialista, descubra a sua nova scooter elétrica e faça um teste. Entregamos em todo o RJ.</p>
+    <a class="btn btn-zap js-zap rv" href="#" data-msg="Olá! Quero conhecer a minha nova scooter elétrica. Pode me ajudar?" style="font-size:1.1rem;min-height:62px;padding-inline:2.2rem"><svg class="ico"><use href="#i-zap"/></svg>Falar com um especialista agora</a>
+    <a class="fone rv" href="tel:+5521972550666">ou ligue (21) 97255-0666</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="assets/img/logo.png" alt="MotoElétrica - Praticidade ao seu alcance" width="96" height="56"><p>Motos elétricas, atacado e varejo.<br>R. Ministro Lafaiete de Andrade, 1225 - Luz, Nova Iguaçu - RJ.<br>Rua Francisco Antônio Russo, 36 - Engenheiro Pedreira.</p></div>
+      <div><h4>Fale com a gente</h4><a class="js-zap" href="#" data-msg="Olá! Vim pelo site da MotoElétrica.">Nova Iguaçu · (21) 97255-0666</a><a class="js-zap" href="#" data-num="5521990018526" data-msg="Olá! Vim pelo site da MotoElétrica.">Eng. Pedreira · (21) 99001-8526</a></div>
+      <div><h4>Redes</h4><a target="_blank" rel="noopener" href="https://www.instagram.com/motoeletrica.novaiguacu">Instagram Nova Iguaçu</a><a target="_blank" rel="noopener" href="https://www.instagram.com/motoeletrica.engpedreira/">Instagram Eng. Pedreira</a><a target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61583167512436">Facebook</a></div>
+    </div>
+    <p class="logotop"><a target="_blank" rel="noopener" href="https://wa.me/5513996884284?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20da%20MotoEl%C3%A9trica%20e%20quero%20um%20site%20assim.">Página criada por Logotop Design</a></p>
+  </div>
+</footer>
+
+<a class="btn btn-zap fab js-zap" href="#" data-msg="Olá! Vim pelo site e quero falar com um especialista."><svg class="ico"><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
+
+<p class="sr">*Modelos sinalizados como livres de habilitação. Confirme o enquadramento do modelo escolhido com um especialista.</p>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var NUM='5521972550666', reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+  function zapN(n,msg){return 'https://wa.me/'+n+'?text='+encodeURIComponent(msg)}
+  function zap(msg){return zapN(NUM,msg)}
+  document.querySelectorAll('.js-zap').forEach(function(a){a.href=zapN(a.dataset.num||NUM,a.dataset.msg||'Olá!');a.target='_blank';a.rel='noopener'});
+
+  /* ===== INTRO ===== */
+  var intro=$('intro'), body=document.body, seen=false;
+  try{seen=sessionStorage.getItem('mt_intro')==='1'}catch(e){}
+  function startPage(){document.documentElement.classList.add('loaded')}
+  function endIntro(){
+    if(!intro||intro.dataset.done)return; intro.dataset.done='1';
+    intro.classList.add('go'); try{sessionStorage.setItem('mt_intro','1')}catch(e){}
+    setTimeout(function(){intro.remove();body.classList.remove('lock');startPage();observeAll()},900);
+  }
+  if(reduce||seen){intro&&intro.remove();intro=null;startPage()}
+  else{
+    body.classList.add('lock');
+    var t0=performance.now(), DUR=2600, rider=$('irider'), fill=$('ifill'), pct=$('ipct');
+    (function loop(now){
+      if(intro.dataset.done)return;
+      var p=Math.min(1,(now-t0)/DUR), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, w=intro.clientWidth;
+      rider.style.transform='translate3d('+(e*(w+220)-130)+'px,0,0)'; rider.style.setProperty('--rot',(e*1800)+'deg');
+      fill.style.width=(e*100)+'%'; pct.textContent=Math.round(e*100)+'%';
+      if(p<1)requestAnimationFrame(loop); else setTimeout(endIntro,250);
+    })(t0);
+    $('iskip').addEventListener('click',endIntro);
+    setTimeout(endIntro,6000);
+  }
+
+  /* ===== reveal espelhado ===== */
+  document.querySelectorAll('.mirror').forEach(function(c){
+    var r=c.getBoundingClientRect(), mid=r.left+r.width/2;
+    [].slice.call(c.children).forEach(function(el){
+      var b=el.getBoundingClientRect(), d=((b.left+b.width/2)-mid)/Math.max(r.width,1), a=Math.abs(d);
+      el.classList.add('rv');
+      el.style.setProperty('--x',a<.12?'0px':(d<0?'-80px':'80px'));
+      el.style.setProperty('--y',a<.12?'60px':'12px');
+      el.style.setProperty('--d',(a*.35)+'s');
+    });
+  });
+  var io=null;
+  function observeAll(){
+    var all=[].slice.call(document.querySelectorAll('.rv:not(.in)'));
+    if('IntersectionObserver' in window){
+      io=io||new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+      all.forEach(function(el){io.observe(el)});
+    } else all.forEach(function(el){el.classList.add('in')});
+  }
+  if(!intro)observeAll();
+
+  /* ===== bateria do HUD + faixas de estrada ===== */
+  var cells=[].slice.call(document.querySelectorAll('.bat-cells i')), pctEl=$('batPct'), tk=false;
+  var lanes=[].slice.call(document.querySelectorAll('.lane')).map(function(l){return {el:l,rider:l.querySelector('.rider')}});
+  function frame(){
+    var h=document.documentElement, max=h.scrollHeight-innerHeight, p=max>0?Math.min(1,Math.max(0,scrollY/max)):0, n=Math.round(p*10);
+    cells.forEach(function(c,i){c.classList.toggle('on',i<Math.max(1,n))});
+    pctEl.textContent=Math.round(Math.max(.01,p)*100)+'%';
+    var vh=innerHeight;
+    lanes.forEach(function(L){
+      var r=L.el.getBoundingClientRect(); if(r.bottom<-50||r.top>vh+50)return;
+      var q=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height))), w=r.width;
+      L.el.style.setProperty('--p',q.toFixed(4));
+      L.rider.style.transform='translate3d('+((reduce?.5:q)*(w+260)-140)+'px,0,0)';
+      L.el.style.setProperty('--rot',(q*1800)+'deg');
+    });
+    tk=false;
+  }
+  addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});
+  addEventListener('resize',frame); frame();
+
+  /* ===== horário ===== */
+  function sp(){var f=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()),o={};f.forEach(function(p){o[p.type]=p.value});
+    var map={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6};return {d:map[o.weekday],m:(parseInt(o.hour,10)%24)*60+parseInt(o.minute,10)}}
+  var STORES={1:{open:600,close:1140,satClose:1140,first:'10h'},2:{open:540,close:1140,satClose:1080,first:'9h'}};
+  function isOpen(k,t){var S=STORES[k]; if(t.d===0)return false; var c=(t.d===6)?S.satClose:S.close; return t.m>=S.open&&t.m<c}
+  function hours(){
+    var t=sp(), open=isOpen(1,t), st=$('status'), tx=$('statusTxt');
+    st.classList.toggle('open',open);
+    if(open) tx.textContent='Aberta agora · fecha às 19h';
+    else if(t.d===0||(t.d===6&&t.m>=1140)) tx.textContent='Fechada · abre segunda às 10h';
+    else tx.textContent=(t.m<600?'Fechada · abre hoje às 10h':'Fechada · abre amanhã às 10h');
+    [1,2].forEach(function(k){
+      var li=document.querySelector('.hours[data-store="'+k+'"] li[data-d="'+t.d+'"]'); if(li) li.classList.add('hoje');
+      var el=document.querySelector('.lstatus[data-store="'+k+'"]'), o=isOpen(k,t), S=STORES[k], c=(t.d===6)?(k===1?'19h':'18h'):'19h';
+      el.classList.toggle('open',o);
+      el.querySelector('span').textContent=o?('Aberta agora · fecha às '+c):(t.d===0&&k===2?'Domingo: consulte no WhatsApp':'Fechada agora · abre '+((t.d===0||(t.d===6&&t.m>=(k===1?1140:1080)))?'segunda':(t.m<S.open?'hoje':'amanhã'))+' às '+S.first);
+    });
+  } hours();
+  var tabs=[$('tab1'),$('tab2')];
+  tabs.forEach(function(tb,i){tb.addEventListener('click',function(){tabs.forEach(function(x,j){x.setAttribute('aria-selected',String(i===j));$('loja'+(j+1)).hidden=(i!==j)})})});
+
+  /* ===== vídeos ===== */
+  function paused(v,s){v.parentElement.classList.toggle('paused',s)}
+  function bindVid(box){
+    var v=box.querySelector('video'), snd=box.querySelector('.snd');
+    box.addEventListener('click',function(e){if(e.target.closest('.snd'))return; if(v.paused){v.play().catch(function(){});paused(v,false)}else{v.pause();paused(v,true)}});
+    if(snd) snd.addEventListener('click',function(e){e.stopPropagation(); v.muted=!v.muted; snd.setAttribute('aria-pressed',String(!v.muted)); snd.innerHTML='<svg class="ico"><use href="#'+(v.muted?'i-mute':'i-vol')+'"/></svg>'; if(v.paused)v.play().catch(function(){})});
+  }
+  document.querySelectorAll('.vid').forEach(bindVid);
+  var hv=document.querySelector('#heroVid video'); if(reduce){hv.pause();hv.removeAttribute('autoplay');paused(hv,true)}
+
+  var track=$('track'), vids=[].slice.call(track.querySelectorAll('.vid')), dots=$('dots');
+  vids.forEach(function(){dots.appendChild(document.createElement('i'))});
+  var di=[].slice.call(dots.children);
+  function step(){return vids[0].getBoundingClientRect().width+16}
+  $('next').onclick=function(){track.scrollBy({left:step(),behavior:'smooth'})};
+  $('prev').onclick=function(){track.scrollBy({left:-step(),behavior:'smooth'})};
+  function dot(){var c=track.getBoundingClientRect(),mid=c.left+c.width/2,best=0,bd=1e9;vids.forEach(function(v,i){var r=v.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=i}});di.forEach(function(d,i){d.classList.toggle('on',i===best)})}
+  track.addEventListener('scroll',function(){requestAnimationFrame(dot)},{passive:true}); dot();
+  if('IntersectionObserver' in window){
+    var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video');
+      if(e.isIntersecting&&!reduce){v.play().then(function(){paused(v,false)}).catch(function(){})} else {v.pause(); if(reduce) paused(v,true)}})},{root:track,threshold:.6});
+    vids.forEach(function(v){vo.observe(v)});
+    new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)e.target.querySelector('video').pause()})},{threshold:.1}).observe($('detVid'));
+    new IntersectionObserver(function(es){es.forEach(function(e){if(!reduce){if(e.isIntersecting)hv.play().catch(function(){});else hv.pause()}})},{threshold:.1}).observe($('heroVid'));
+  }
+  var dv=$('detVideo'), list=$('list');
+  list.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return;
+    [].forEach.call(list.children,function(x){x.classList.toggle('on',x===b)});
+    var i=b.dataset.i; dv.poster='assets/video/detalhe-'+i+'.jpg'; dv.src='assets/video/detalhe-'+i+'.mp4'; dv.play().then(function(){paused(dv,false)}).catch(function(){});
+  });
+
+  /* ===== calculadora ===== */
+  var brl=function(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR')};
+  function calc(){
+    var km=+$('km').value, d=+$('dias').value, pg=+$('pg').value||0, kl=+$('kl').value||1, pk=+$('pk').value||0, ck=+$('ck').value||0;
+    $('kmO').textContent=km+' km'; $('diasO').textContent=d+' dias';
+    ['km','dias'].forEach(function(id){var r=$(id);r.style.setProperty('--p',((r.value-r.min)/(r.max-r.min)*100)+'%')});
+    var tot=km*d, g=tot*pg/kl, e=tot*pk*ck, ec=Math.max(0,g-e), mx=Math.max(g,1);
+    $('gasV').textContent=brl(g)+'/mês'; $('eleV').textContent=brl(e)+'/mês';
+    $('gasB').style.width='100%'; $('eleB').style.width=Math.max(3,e/mx*100)+'%';
+    $('econ').textContent=brl(ec); $('econAno').textContent='por mês · cerca de '+brl(ec*12)+' por ano';
+    $('calcZap').href=zap('Olá! Fiz a simulação no site: rodo '+km+' km por dia, '+d+' dias por mês, e a economia estimada é de '+brl(ec)+' por mês. Quero saber quais modelos combinam comigo.');
+  }
+  ['km','dias','pg','kl','pk','ck'].forEach(function(id){$(id).addEventListener('input',calc)}); calc();
+
+  /* ===== faixas de clientes (2 linhas, sentidos opostos) ===== */
+  if(!reduce) document.querySelectorAll('.marq').forEach(function(m){[].slice.call(m.children).forEach(function(c){var k=c.cloneNode(true);k.alt='';k.setAttribute('aria-hidden','true');m.appendChild(k)});[].slice.call(m.children).forEach(function(c){m.appendChild(c.cloneNode(true))})});
+})();
+</script>
+</body>
+</html>
