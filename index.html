@@ -362,8 +362,9 @@ footer{border-top:1px solid var(--linha);padding:2.8rem 0 7rem;color:var(--mudo)
 .logotop{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--linha)}
 .logotop a{display:inline;font-weight:800;color:#FF7A00;text-decoration:none}
 @media(min-width:800px){.foot{grid-template-columns:repeat(3,1fr);align-items:start}footer{padding-bottom:3rem}}
-.fab{position:fixed;left:1rem;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:60;box-shadow:0 14px 40px -8px #000}
+.fab{opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s,transform .35s,visibility .35s;position:fixed;left:1rem;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:60;box-shadow:0 14px 40px -8px #000}
 @media(min-width:900px){.fab{display:none}}
+.fab.show{opacity:1;visibility:visible;transform:none}
 
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -821,12 +822,13 @@ document.documentElement.classList.add('js');
   if(!intro)observeAll();
 
   /* ===== bateria do HUD + faixas de estrada ===== */
-  var cells=[].slice.call(document.querySelectorAll('.bat-cells i')), pctEl=$('batPct'), tk=false;
+  var fab=document.querySelector('.fab'), cells=[].slice.call(document.querySelectorAll('.bat-cells i')), pctEl=$('batPct'), tk=false;
   var lanes=[].slice.call(document.querySelectorAll('.lane')).map(function(l){return {el:l,rider:l.querySelector('.rider')}});
   function frame(){
     var h=document.documentElement, max=h.scrollHeight-innerHeight, p=max>0?Math.min(1,Math.max(0,scrollY/max)):0, n=Math.round(p*10);
     cells.forEach(function(c,i){c.classList.toggle('on',i<Math.max(1,n))});
     pctEl.textContent=Math.round(Math.max(.01,p)*100)+'%';
+    fab.classList.toggle('show',p>.86);
     var vh=innerHeight;
     lanes.forEach(function(L){
       var r=L.el.getBoundingClientRect(); if(r.bottom<-50||r.top>vh+50)return;
