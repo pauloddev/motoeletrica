@@ -91,12 +91,9 @@ mark{background:none;color:var(--amarelo)}
 #intro .ibar .lbl b{color:var(--ciano);font-variant-numeric:tabular-nums}
 #intro .ibar .t{height:8px;border-radius:8px;background:var(--grafite-2);overflow:hidden}
 #intro .ibar .f{height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,var(--ciano),var(--amarelo));box-shadow:0 0 16px rgba(56,232,255,.7)}
-#intro .ride{position:absolute;left:0;right:0;bottom:12vh;height:80px;z-index:3;color:var(--amarelo);pointer-events:none}
-#intro .ride svg{position:absolute;bottom:0;left:0;width:110px;height:64px;will-change:transform}
-#intro .ride::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:repeating-linear-gradient(90deg,var(--linha) 0 36px,transparent 36px 72px)}
 #intro .skip{position:absolute;z-index:4;bottom:max(1.4rem,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-weight:800;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mudo);padding:.7rem 1.2rem;border-radius:999px;border:1px solid var(--linha)}
 #intro .skip:hover{color:var(--amarelo);border-color:var(--amarelo)}
-#intro.go .skip,#intro.go .ride{opacity:0;transition:opacity .3s}
+#intro.go .skip{opacity:0;transition:opacity .3s}
 
 /* HUD */
 .hud{position:fixed;inset:0 0 auto 0;height:var(--hud);z-index:50;display:flex;align-items:center;background:rgba(10,11,13,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
@@ -419,7 +416,6 @@ footer{border-top:1px solid var(--linha);padding:2.8rem 0 7rem;color:var(--mudo)
     <img src="assets/img/logo.png" alt="MotoElétrica - Praticidade ao seu alcance" width="340" height="198">
     <div class="ibar" aria-hidden="true"><div class="lbl"><span>Carregando</span><b id="ipct">0%</b></div><div class="t"><div class="f" id="ifill"></div></div></div>
   </div>
-  <div class="ride" aria-hidden="true"><svg viewBox="0 0 140 80" id="irider"><use href="#scooter"/></svg></div>
   <button class="skip" type="button" id="iskip">Pular</button>
 </div>
 
@@ -792,11 +788,10 @@ document.documentElement.classList.add('js');
   if(reduce||seen){intro&&intro.remove();intro=null;startPage()}
   else{
     body.classList.add('lock');
-    var t0=performance.now(), DUR=2600, rider=$('irider'), fill=$('ifill'), pct=$('ipct');
+    var t0=performance.now(), DUR=2600, fill=$('ifill'), pct=$('ipct');
     (function loop(now){
       if(intro.dataset.done)return;
       var p=Math.min(1,(now-t0)/DUR), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2, w=intro.clientWidth;
-      rider.style.transform='translate3d('+(e*(w+220)-130)+'px,0,0)'; rider.style.setProperty('--rot',(e*1800)+'deg');
       fill.style.width=(e*100)+'%'; pct.textContent=Math.round(e*100)+'%';
       if(p<1)requestAnimationFrame(loop); else setTimeout(endIntro,250);
     })(t0);
