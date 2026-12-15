@@ -262,6 +262,8 @@ details.adj summary{cursor:pointer;font-weight:700;color:var(--osso)}
 .play span{width:64px;height:64px;border-radius:50%;background:var(--amarelo);color:#111;display:grid;place-items:center}
 
 /* por dentro */
+.dv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none}
+.dv.on{opacity:1;pointer-events:auto}
 .inside{max-width:400px;margin:2.6rem auto 0}
 .inside .stage{width:100%}
 .list{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin-top:2rem}
@@ -449,7 +451,7 @@ footer{border-top:1px solid var(--linha);padding:2.8rem 0 7rem;color:var(--mudo)
       <div class="side"><div class="sc"><b>1 ano</b><span>de garantia em todos os modelos</span></div><div class="sc"><b>Zero</b><span>habilitação exigida*</span></div></div>
       <div class="stage">
         <div class="vid" id="heroVid">
-          <video src="assets/video/destaque.mp4" poster="assets/video/destaque.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Cliente apresentando a MotoElétrica e as scooters elétricas"></video>
+          <video src="assets/video/destaque.mp4" poster="assets/video/destaque.jpg" muted loop playsinline autoplay preload="auto" aria-label="Cliente apresentando a MotoElétrica e as scooters elétricas"></video>
           <span class="ready">READY</span>
           <button class="snd" type="button" aria-label="Ativar o som do vídeo" aria-pressed="false"><svg class="ico"><use href="#i-mute"/></svg></button>
           <div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div>
@@ -563,13 +565,13 @@ footer{border-top:1px solid var(--linha);padding:2.8rem 0 7rem;color:var(--mudo)
     <p class="lead rv">Vídeos gravados na nossa loja em Nova Iguaçu. Toque pra pausar.</p>
   </div>
   <div class="track" id="track" tabindex="0" aria-label="Carrossel de vídeos">
-    <div class="vid"><video src="assets/video/carrossel-1.mp4" poster="assets/video/carrossel-1.jpg" muted loop playsinline preload="none" aria-label="Vídeo 1 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
-    <div class="vid"><video src="assets/video/carrossel-2.mp4" poster="assets/video/carrossel-2.jpg" muted loop playsinline preload="none" aria-label="Vídeo 2 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
-    <div class="vid"><video src="assets/video/carrossel-3.mp4" poster="assets/video/carrossel-3.jpg" muted loop playsinline preload="none" aria-label="Vídeo 3 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
-    <div class="vid"><video src="assets/video/carrossel-4.mp4" poster="assets/video/carrossel-4.jpg" muted loop playsinline preload="none" aria-label="Vídeo 4 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
-    <div class="vid"><video src="assets/video/carrossel-5.mp4" poster="assets/video/carrossel-5.jpg" muted loop playsinline preload="none" aria-label="Vídeo 5 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
-    <div class="vid"><video src="assets/video/carrossel-6.mp4" poster="assets/video/carrossel-6.jpg" muted loop playsinline preload="none" aria-label="Vídeo 6 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
-    <div class="vid"><video src="assets/video/carrossel-7.mp4" poster="assets/video/carrossel-7.jpg" muted loop playsinline preload="none" aria-label="Vídeo 7 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-1.mp4" poster="assets/video/carrossel-1.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo 1 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-2.mp4" poster="assets/video/carrossel-2.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo 2 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-3.mp4" poster="assets/video/carrossel-3.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo 3 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-4.mp4" poster="assets/video/carrossel-4.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo 4 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-5.mp4" poster="assets/video/carrossel-5.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo 5 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-6.mp4" poster="assets/video/carrossel-6.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo 6 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
+    <div class="vid"><video src="assets/video/carrossel-7.mp4" poster="assets/video/carrossel-7.jpg" muted loop playsinline preload="metadata" aria-label="Vídeo 7 da loja"></video><div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div></div>
   </div>
   <div class="car-ctrl"><button type="button" id="prev" aria-label="Vídeo anterior"><svg class="ico"><use href="#i-left"/></svg></button><div class="dots" id="dots" aria-hidden="true"></div><button type="button" id="next" aria-label="Próximo vídeo"><svg class="ico"><use href="#i-arrow"/></svg></button></div>
 </section>
@@ -585,7 +587,11 @@ footer{border-top:1px solid var(--linha);padding:2.8rem 0 7rem;color:var(--mudo)
     <div class="inside rv">
       <div class="stage">
         <div class="vid" id="detVid">
-          <video id="detVideo" src="assets/video/detalhe-1.mp4" poster="assets/video/detalhe-1.jpg" muted loop playsinline preload="none" aria-label="Vídeo de detalhes dos modelos"></video>
+          <video class="dv on" data-i="1" src="assets/video/detalhe-1.mp4" poster="assets/video/detalhe-1.jpg" muted loop playsinline preload="none" aria-label="Vídeo de detalhes 1"></video>
+          <video class="dv" data-i="2" src="assets/video/detalhe-2.mp4" poster="assets/video/detalhe-2.jpg" muted loop playsinline preload="none" aria-label="Vídeo de detalhes 2"></video>
+          <video class="dv" data-i="3" src="assets/video/detalhe-3.mp4" poster="assets/video/detalhe-3.jpg" muted loop playsinline preload="none" aria-label="Vídeo de detalhes 3"></video>
+          <video class="dv" data-i="4" src="assets/video/detalhe-4.mp4" poster="assets/video/detalhe-4.jpg" muted loop playsinline preload="none" aria-label="Vídeo de detalhes 4"></video>
+          <video class="dv" data-i="5" src="assets/video/detalhe-5.mp4" poster="assets/video/detalhe-5.jpg" muted loop playsinline preload="none" aria-label="Vídeo de detalhes 5"></video>
           <button class="snd" type="button" aria-label="Ativar o som do vídeo" aria-pressed="false"><svg class="ico"><use href="#i-mute"/></svg></button>
           <div class="play"><span><svg class="ico" style="width:1.6rem;height:1.6rem"><use href="#i-play"/></svg></span></div>
         </div>
@@ -866,9 +872,9 @@ document.documentElement.classList.add('js');
   /* ===== vídeos ===== */
   function paused(v,s){v.parentElement.classList.toggle('paused',s)}
   function bindVid(box){
-    var v=box.querySelector('video'), snd=box.querySelector('.snd');
-    box.addEventListener('click',function(e){if(e.target.closest('.snd'))return; if(v.paused){v.play().catch(function(){});paused(v,false)}else{v.pause();paused(v,true)}});
-    if(snd) snd.addEventListener('click',function(e){e.stopPropagation(); v.muted=!v.muted; snd.setAttribute('aria-pressed',String(!v.muted)); snd.innerHTML='<svg class="ico"><use href="#'+(v.muted?'i-mute':'i-vol')+'"/></svg>'; if(v.paused)v.play().catch(function(){})});
+    var cur=function(){return box.querySelector('video.on')||box.querySelector('video')}, snd=box.querySelector('.snd');
+    box.addEventListener('click',function(e){if(e.target.closest('.snd'))return; var v=cur(); if(v.paused){v.play().catch(function(){});paused(v,false)}else{v.pause();paused(v,true)}});
+    if(snd) snd.addEventListener('click',function(e){e.stopPropagation(); var v=cur(); v.muted=!v.muted; snd.setAttribute('aria-pressed',String(!v.muted)); snd.innerHTML='<svg class="ico"><use href="#'+(v.muted?'i-mute':'i-vol')+'"/></svg>'; if(v.paused)v.play().catch(function(){})});
   }
   document.querySelectorAll('.vid').forEach(bindVid);
   var hv=document.querySelector('#heroVid video'); if(reduce){hv.pause();hv.removeAttribute('autoplay');paused(hv,true)}
@@ -885,14 +891,27 @@ document.documentElement.classList.add('js');
     var vo=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video');
       if(e.isIntersecting&&!reduce){v.play().then(function(){paused(v,false)}).catch(function(){})} else {v.pause(); if(reduce) paused(v,true)}})},{root:track,threshold:.6});
     vids.forEach(function(v){vo.observe(v)});
-    new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)e.target.querySelector('video').pause()})},{threshold:.1}).observe($('detVid'));
+    new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target.querySelector('video.on'); if(!v)return; if(e.isIntersecting&&!reduce)v.play().catch(function(){}); else v.pause()})},{threshold:.25}).observe($('detVid'));
     new IntersectionObserver(function(es){es.forEach(function(e){if(!reduce){if(e.isIntersecting)hv.play().catch(function(){});else hv.pause()}})},{threshold:.1}).observe($('heroVid'));
   }
-  var dv=$('detVideo'), list=$('list');
+  var det=$('detVid'), dvs=[].slice.call(det.querySelectorAll('video.dv')), list=$('list');
   list.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return;
     [].forEach.call(list.children,function(x){x.classList.toggle('on',x===b)});
-    var i=b.dataset.i; dv.poster='assets/video/detalhe-'+i+'.jpg'; dv.src='assets/video/detalhe-'+i+'.mp4'; dv.play().then(function(){paused(dv,false)}).catch(function(){});
+    var i=+b.dataset.i, old=det.querySelector('video.on'), nv=dvs[i-1]; if(old===nv)return;
+    var snd=det.querySelector('.snd'), muted=old.muted; old.pause(); old.classList.remove('on');
+    nv.muted=muted; nv.preload='auto'; nv.currentTime=0; nv.classList.add('on'); nv.play().then(function(){paused(nv,false)}).catch(function(){});
   });
+
+  /* ===== pré-carregamento: tudo pronto antes da vez ===== */
+  function warm(list,gap){list.forEach(function(v,k){setTimeout(function(){v.preload='auto';try{v.load()}catch(e){}},k*gap)})}
+  function boot(){
+    hv.preload='auto';
+    warm(vids.map(function(x){return x.querySelector('video')}),350);
+    setTimeout(function(){warm(dvs,500)},3200);
+  }
+  if(document.readyState==='complete')setTimeout(boot,300); else addEventListener('load',function(){setTimeout(boot,300)});
+  // ao chegar perto do carrossel, garante que os próximos já estão carregados e prontos
+  vids.forEach(function(box){var v=box.querySelector('video'); v.addEventListener('canplay',function(){v.dataset.ready='1'})});
 
   /* ===== calculadora ===== */
   var brl=function(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR')};
